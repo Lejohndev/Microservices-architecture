@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 380" width="920" height="380" role="img" aria-label="Sơ đồ vòng lặp hoạt động AI Concierge Agent trong eShop">
+  <defs>
+    <marker id="arrow-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#9ca3af" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 8.5 5 L 1 8.5" fill="none" stroke="#7aa7f9" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <filter id="glow-blue" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#3b82f6" flood-opacity="0.22"/>
+    </filter>
+  </defs>
+
+  <!-- Outer Dark Card -->
+  <rect x="6" y="6" width="908" height="368" rx="22" fill="#12141a" stroke="#222630" stroke-width="1.5"/>
+
+  <!-- Node 1: Top-Left (AI Agent) -->
+  <g>
+    <rect x="36" y="42" width="210" height="104" rx="52" fill="#20232b" stroke="#323744" stroke-width="1.5"/>
+    <text x="141" y="87" text-anchor="middle" fill="#f3f4f6" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-weight="600">AI Agent</text>
+    <text x="141" y="112" text-anchor="middle" fill="#cbd5e1" font-family="Consolas, 'Courier New', monospace" font-size="13" font-style="italic">IChatClient · LLM</text>
+  </g>
+
+  <!-- Node 2: Top-Center (Highlighted Blue - Function Tools) -->
+  <g filter="url(#glow-blue)">
+    <rect x="348" y="42" width="224" height="104" rx="52" fill="#1c2f63" stroke="#6c9bff" stroke-width="1.8"/>
+    <text x="460" y="87" text-anchor="middle" fill="#ffffff" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-weight="600">AI Tools Bundle</text>
+    <text x="460" y="112" text-anchor="middle" fill="#dbeafe" font-family="Consolas, 'Courier New', monospace" font-size="13" font-style="italic">ChatState.cs</text>
+  </g>
+
+  <!-- Node 3: Top-Right (Backend Microservices) -->
+  <g>
+    <rect x="674" y="42" width="210" height="104" rx="52" fill="#20232b" stroke="#6b7280" stroke-width="1.5"/>
+    <text x="779" y="87" text-anchor="middle" fill="#f3f4f6" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-weight="600">Microservices</text>
+    <text x="779" y="112" text-anchor="middle" fill="#cbd5e1" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-style="italic">Catalog · Basket</text>
+  </g>
+
+  <!-- Node 4: Bottom-Right (UI & Events) -->
+  <g>
+    <rect x="674" y="234" width="210" height="104" rx="52" fill="#20232b" stroke="#6b7280" stroke-width="1.5"/>
+    <text x="779" y="279" text-anchor="middle" fill="#f3f4f6" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-weight="600">UI &amp; Dữ liệu</text>
+    <text x="779" y="304" text-anchor="middle" fill="#cbd5e1" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-style="italic">Blazor · pgvector</text>
+  </g>
+
+  <!-- Node 5: Bottom-Left (Agent Runtime) -->
+  <g>
+    <rect x="36" y="234" width="210" height="104" rx="52" fill="#20232b" stroke="#323744" stroke-width="1.5"/>
+    <text x="141" y="279" text-anchor="middle" fill="#f3f4f6" font-family="Georgia, 'Times New Roman', serif" font-size="18" font-weight="600">Agent Runtime</text>
+    <text x="141" y="304" text-anchor="middle" fill="#9ca3af" font-family="Georgia, 'Times New Roman', serif" font-size="13">Claims · ChatHistory</text>
+  </g>
+
+  <!-- Edge 1: AI Agent -> AI Tools Bundle -->
+  <line x1="252" y1="94" x2="340" y2="94" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="2 5" marker-end="url(#arrow-muted)"/>
+  <rect x="260" y="79" width="70" height="28" rx="14" fill="#252932"/>
+  <text x="295" y="97" text-anchor="middle" fill="#e5e7eb" font-family="Consolas, 'Courier New', monospace" font-size="12" font-style="italic">tool call</text>
+
+  <!-- Edge 2: AI Tools Bundle -> Microservices -->
+  <line x1="578" y1="94" x2="666" y2="94" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="2 5" marker-end="url(#arrow-muted)"/>
+  <rect x="583" y="79" width="76" height="28" rx="14" fill="#252932"/>
+  <text x="621" y="97" text-anchor="middle" fill="#e5e7eb" font-family="Consolas, 'Courier New', monospace" font-size="11.5" font-style="italic">REST/gRPC</text>
+
+  <!-- Edge 3: Microservices -> UI & Dữ liệu -->
+  <line x1="779" y1="154" x2="779" y2="226" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="2 5" marker-end="url(#arrow-muted)"/>
+
+  <!-- Edge 4: UI & Dữ liệu -> Agent Runtime -->
+  <line x1="666" y1="286" x2="254" y2="286" stroke="#9ca3af" stroke-width="1.5" stroke-dasharray="2 5" marker-end="url(#arrow-muted)"/>
+  <rect x="372" y="272" width="176" height="28" rx="14" fill="#252932"/>
+  <text x="460" y="290" text-anchor="middle" fill="#cbd5e1" font-family="Georgia, 'Times New Roman', serif" font-size="12.5">JSON / OIDC Context</text>
+
+  <!-- Edge 5: Agent Runtime -> AI Agent (Solid Blue Up Arrow) -->
+  <line x1="141" y1="226" x2="141" y2="156" stroke="#7aa7f9" stroke-width="2.2" marker-end="url(#arrow-blue)"/>
+</svg>
